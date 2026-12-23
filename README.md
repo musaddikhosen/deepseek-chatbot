@@ -1,30 +1,30 @@
 # DeepSeek Chatbot
 
-Streaming chatbot powered by DeepSeek, deployed via GitHub and Vercel. The API key stays on the server in environment variables and is never sent to the browser.
+Streaming chatbot powered by DeepSeek and hosted on Cloudflare Pages. The API key is read only by the Pages Function and is never sent to the browser.
 
 ## Local development
 
-1. Install the Vercel CLI: `npm install --global vercel`.
-2. Run `vercel login` and `vercel link`.
-3. Add your key with `vercel env add DEEPSEEK_API_KEY` (or use a local `.env.local`, which is gitignored).
-4. Start the app with `npm run dev` and open <http://localhost:3000>.
+1. Install Node.js and the Wrangler CLI: `npm install --global wrangler`.
+2. Copy `.dev.vars.example` to `.dev.vars` and set `DEEPSEEK_API_KEY` in `.dev.vars`.
+3. Start the app with `npm run dev` and open <http://localhost:8788>.
 
-## Deploy with Vercel
+`.dev.vars` is ignored by Git. Never commit API keys.
 
-1. Import this repository at <https://vercel.com/new>.
-2. Add `DEEPSEEK_API_KEY` under Project Settings → Environment Variables.
-3. Deploy the project. Subsequent pushes to `main` deploy automatically through Vercel's GitHub integration, if enabled.
+## Deploy with Cloudflare Pages
 
-## Deploy with GitHub Actions (optional)
+1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repository.
+2. Use the `main` branch for production. Set the build command to none and the build output directory to `public`.
+3. In the Pages project settings, add `DEEPSEEK_API_KEY` as an encrypted environment variable for Production (and Preview if needed).
+4. Deploy. Pages serves the static files from `public/` and discovers the `/api/chat` endpoint from `functions/api/chat.js`; pushes to `main` trigger production deployments.
 
-To use the included workflow instead of Vercel's GitHub integration:
+You can also deploy from the CLI after installing Wrangler and creating the Pages project:
 
-1. Create a Vercel token.
-2. Add these repository Actions secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` (the IDs are in `.vercel/project.json` after linking the project).
-3. Add `DEEPSEEK_API_KEY` as a Vercel environment variable, then push to `main` or run the workflow manually.
+```sh
+npm run deploy
+```
 
 ## Security
 
-- Never commit `.env`, `.env.local`, or API keys. `.env.example` is intentionally blank.
-- Keep `DEEPSEEK_API_KEY` configured only in Vercel or your local environment; do not put it in frontend files.
+- Never commit `.dev.vars`, `.env`, or API keys. `.dev.vars.example` is intentionally blank.
+- Keep `DEEPSEEK_API_KEY` only in Cloudflare Pages secrets or your local `.dev.vars` file; do not put it in frontend files.
 - If an API key has been exposed, revoke it and create a replacement before deploying.

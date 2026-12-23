@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vercel dev",
-    "deploy": "vercel --prod"
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name=deepseek-chatbot"
   }
 }

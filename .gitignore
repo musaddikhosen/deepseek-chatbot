@@ -1,5 +1,8 @@
 node_modules/
 .env
 .env.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 .vercel
 .DS_Store
